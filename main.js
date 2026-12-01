@@ -1,6 +1,6 @@
 /* =========================================================
    JOSÉ MORAIS — PORTFÓLIO
-   Interações: fundo de rede, terminal, digitação, contadores,
+   Interações: fundo de rede, topologia animada, digitação, contadores,
    filtros de certificações, menu, scroll spy e animações.
 ========================================================= */
 
@@ -168,72 +168,24 @@
     }
 
     /* =====================================================
-       TERMINAL
+       TOPOLOGIA: pausa as animações SVG quando não visíveis
+       (ou sempre, para quem prefere menos movimento)
     ===================================================== */
-    async function initTerminal() {
-        const body = $('#terminal-body');
-        if (!body) return;
+    function initTopology() {
+        const svg = $('.topology');
+        if (!svg || typeof svg.pauseAnimations !== 'function') return;
 
-        const PROMPT = 'jose@portfolio:~$ ';
-        const script = [
-            { cmd: 'whoami', out: [['hl', 'jose.morais']] },
-            { cmd: 'cat cargo.txt', out: [['out', 'Analista de Suporte Jr. @ Emeltec | Shopping TOTAL']] },
-            { cmd: 'ls ./skills', out: [['hl', 'redes/  infraestrutura/  m365-admin/  cyber-security/  suporte/']] },
-            {
-                cmd: 'cat formacao.log',
-                out: [
-                    ['ok', '[em andamento] '], ['out', 'Tecnologia em Redes — Senai RS\n'],
-                    ['hl', '[concluído]    '], ['out', 'Técnico em Informática — Mesquita'],
-                ],
-            },
-            {
-                cmd: 'ping -c 1 oportunidades',
-                out: [
-                    ['out', '64 bytes from jose: icmp_seq=1 ttl=64 time=0.42 ms\n'],
-                    ['ok', '✓ disponível para novos desafios'],
-                ],
-            },
-        ];
-
-        const span = (cls, text = '') => {
-            const s = document.createElement('span');
-            s.className = cls;
-            s.textContent = text;
-            return s;
-        };
-
-        const cursor = span('cursor');
-
-        // Sem animação: mostra tudo de uma vez
         if (reduceMotion) {
-            for (const line of script) {
-                body.append(span('prompt', PROMPT), span('cmd', line.cmd + '\n'));
-                line.out.forEach(([cls, t]) => body.append(span(cls, t)));
-                body.append('\n');
-            }
-            body.append(span('prompt', PROMPT), cursor);
+            svg.pauseAnimations();
+            svg.setCurrentTime(0.9); // pacotes parados no meio dos links
             return;
         }
 
-        await sleep(500);
-        for (const line of script) {
-            body.append(span('prompt', PROMPT));
-            const cmd = span('cmd');
-            body.append(cmd, cursor);
-            await sleep(350);
-
-            for (const ch of line.cmd) {
-                cmd.textContent += ch;
-                await sleep(45 + Math.random() * 45);
-            }
-            await sleep(250);
-            cursor.remove();
-            body.append('\n');
-            line.out.forEach(([cls, t]) => body.append(span(cls, t)));
-            body.append('\n');
-            await sleep(450);
-        }
-        body.append(span('prompt', PROMPT), cursor);
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) svg.unpauseAnimations();
+            else svg.pauseAnimations();
+        });
+        io.observe(svg);
     }
 
     /* =====================================================
@@ -444,5 +396,5 @@
     initFilters();
     initSpotlight();
     initTyped();
-    initTerminal();
+    initTopology();
 })();
