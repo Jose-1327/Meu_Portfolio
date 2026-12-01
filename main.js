@@ -1,0 +1,448 @@
+/* =========================================================
+   JOSÉ MORAIS — PORTFÓLIO
+   Interações: fundo de rede, terminal, digitação, contadores,
+   filtros de certificações, menu, scroll spy e animações.
+========================================================= */
+
+(() => {
+    'use strict';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    document.documentElement.classList.add('js');
+
+    /* ---------- Ano do rodapé ---------- */
+    const ano = $('#ano');
+    if (ano) ano.textContent = new Date().getFullYear();
+
+    /* =====================================================
+       FUNDO: REDE DE NÓS CONECTADOS
+    ===================================================== */
+    function initNetwork() {
+        const canvas = $('#network-bg');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const mouse = { x: -9999, y: -9999 };
+        const LINK = 140;
+        const MOUSE_LINK = 190;
+        let nodes = [];
+        let w = 0;
+        let h = 0;
+        let raf = null;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(90, Math.floor((w * h) / 16000));
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: Math.random() * 1.6 + 0.8,
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const d = Math.hypot(dx, dy);
+                    if (d < LINK) {
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${0.16 * (1 - d / LINK)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+
+                const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+                if (md < MOUSE_LINK) {
+                    ctx.strokeStyle = `rgba(0, 255, 204, ${0.35 * (1 - md / MOUSE_LINK)})`;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = 'rgba(125, 225, 245, 0.7)';
+                ctx.beginPath();
+                ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function step() {
+            for (const n of nodes) {
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > w) n.vx *= -1;
+                if (n.y < 0 || n.y > h) n.vy *= -1;
+            }
+            draw();
+            raf = requestAnimationFrame(step);
+        }
+
+        resize();
+
+        if (reduceMotion) {
+            draw();
+            window.addEventListener('resize', () => { resize(); draw(); });
+            return;
+        }
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 150);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        document.addEventListener('pointerleave', () => {
+            mouse.x = mouse.y = -9999;
+        });
+
+        // Pausa quando a aba não está visível (economiza CPU/bateria)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(raf);
+                raf = null;
+            } else if (!raf) {
+                step();
+            }
+        });
+
+        step();
+    }
+
+    /* =====================================================
+       DIGITAÇÃO DO CARGO (alterna palavras)
+    ===================================================== */
+    async function initTyped() {
+        const el = $('.typed');
+        if (!el || reduceMotion) return;
+
+        let words;
+        try {
+            words = JSON.parse(el.dataset.words);
+        } catch {
+            return;
+        }
+
+        let i = 0;
+        // eslint-disable-next-line no-constant-condition
+        while (true) {
+            await sleep(2200);
+            const current = words[i];
+            for (let c = current.length; c >= 0; c--) {
+                el.textContent = current.slice(0, c);
+                await sleep(28);
+            }
+            i = (i + 1) % words.length;
+            const next = words[i];
+            await sleep(250);
+            for (let c = 1; c <= next.length; c++) {
+                el.textContent = next.slice(0, c);
+                await sleep(55);
+            }
+        }
+    }
+
+    /* =====================================================
+       TERMINAL
+    ===================================================== */
+    async function initTerminal() {
+        const body = $('#terminal-body');
+        if (!body) return;
+
+        const PROMPT = 'jose@portfolio:~$ ';
+        const script = [
+            { cmd: 'whoami', out: [['hl', 'jose.morais']] },
+            { cmd: 'cat cargo.txt', out: [['out', 'Analista de Suporte Jr. @ Emeltec | Shopping TOTAL']] },
+            { cmd: 'ls ./skills', out: [['hl', 'redes/  infraestrutura/  m365-admin/  cyber-security/  suporte/']] },
+            {
+                cmd: 'cat formacao.log',
+                out: [
+                    ['ok', '[em andamento] '], ['out', 'Tecnologia em Redes — Senai RS\n'],
+                    ['hl', '[concluído]    '], ['out', 'Técnico em Informática — Mesquita'],
+                ],
+            },
+            {
+                cmd: 'ping -c 1 oportunidades',
+                out: [
+                    ['out', '64 bytes from jose: icmp_seq=1 ttl=64 time=0.42 ms\n'],
+                    ['ok', '✓ disponível para novos desafios'],
+                ],
+            },
+        ];
+
+        const span = (cls, text = '') => {
+            const s = document.createElement('span');
+            s.className = cls;
+            s.textContent = text;
+            return s;
+        };
+
+        const cursor = span('cursor');
+
+        // Sem animação: mostra tudo de uma vez
+        if (reduceMotion) {
+            for (const line of script) {
+                body.append(span('prompt', PROMPT), span('cmd', line.cmd + '\n'));
+                line.out.forEach(([cls, t]) => body.append(span(cls, t)));
+                body.append('\n');
+            }
+            body.append(span('prompt', PROMPT), cursor);
+            return;
+        }
+
+        await sleep(500);
+        for (const line of script) {
+            body.append(span('prompt', PROMPT));
+            const cmd = span('cmd');
+            body.append(cmd, cursor);
+            await sleep(350);
+
+            for (const ch of line.cmd) {
+                cmd.textContent += ch;
+                await sleep(45 + Math.random() * 45);
+            }
+            await sleep(250);
+            cursor.remove();
+            body.append('\n');
+            line.out.forEach(([cls, t]) => body.append(span(cls, t)));
+            body.append('\n');
+            await sleep(450);
+        }
+        body.append(span('prompt', PROMPT), cursor);
+    }
+
+    /* =====================================================
+       CONTADORES (stats)
+    ===================================================== */
+    function computeStat(el) {
+        switch (el.dataset.count) {
+            case 'years': {
+                const [y, m] = el.dataset.since.split('-').map(Number);
+                const now = new Date();
+                const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+                return Math.max(1, Math.floor(months / 12));
+            }
+            case 'certs':   return $$('.cert').length;
+            case 'jobs':    return $$('.timeline-item').length;
+            case 'courses': return $$('.edu-card').length;
+            default:        return 0;
+        }
+    }
+
+    function initStats() {
+        const nums = $$('.stat-num');
+        if (!nums.length) return;
+
+        const animate = (el) => {
+            const target = computeStat(el);
+            if (reduceMotion) {
+                el.textContent = target;
+                return;
+            }
+            const duration = 1400;
+            const start = performance.now();
+            const tick = (t) => {
+                const p = Math.min((t - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased);
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        };
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    animate(e.target);
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.6 });
+
+        nums.forEach((n) => io.observe(n));
+    }
+
+    /* =====================================================
+       FILTROS DE CERTIFICAÇÕES
+    ===================================================== */
+    function initFilters() {
+        const bar = $('.filters');
+        const certs = $$('.cert');
+        if (!bar || !certs.length) return;
+
+        const counts = new Map([['Todos', certs.length]]);
+        certs.forEach((c) => {
+            const k = c.dataset.issuer;
+            counts.set(k, (counts.get(k) || 0) + 1);
+        });
+
+        counts.forEach((count, issuer) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter-btn';
+            btn.dataset.filter = issuer;
+            btn.setAttribute('aria-pressed', issuer === 'Todos' ? 'true' : 'false');
+            btn.innerHTML = `<span></span><span class="count">${count}</span>`;
+            btn.firstChild.textContent = issuer;
+            bar.append(btn);
+        });
+
+        bar.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            const f = btn.dataset.filter;
+
+            $$('.filter-btn', bar).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+            certs.forEach((c) => {
+                const show = f === 'Todos' || c.dataset.issuer === f;
+                c.classList.toggle('hidden', !show);
+                c.classList.remove('pop');
+                if (show) {
+                    c.classList.add('visible');
+                    void c.offsetWidth; // reinicia a animação
+                    c.classList.add('pop');
+                }
+            });
+        });
+    }
+
+    /* =====================================================
+       NAVEGAÇÃO: menu mobile, fundo ao rolar, scroll spy
+    ===================================================== */
+    function initNav() {
+        const nav = $('.nav');
+        const toggle = $('.nav-toggle');
+        const links = $('#nav-links');
+        const progress = $('.scroll-progress');
+        const toTop = $('.to-top');
+
+        const onScroll = () => {
+            const y = window.scrollY;
+            nav?.classList.toggle('scrolled', y > 10);
+            toTop?.classList.toggle('show', y > 600);
+            if (progress) {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+            }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (toggle && links) {
+            const close = () => {
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Abrir menu');
+                links.classList.remove('open');
+            };
+            toggle.addEventListener('click', () => {
+                const open = toggle.getAttribute('aria-expanded') !== 'true';
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+                links.classList.toggle('open', open);
+            });
+            links.addEventListener('click', (e) => {
+                if (e.target.closest('a')) close();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') close();
+            });
+            document.addEventListener('click', (e) => {
+                if (!nav.contains(e.target)) close();
+            });
+        }
+
+        // Scroll spy: destaca a seção atual no menu
+        const navLinks = $$('.nav-links a[href^="#"]');
+        const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+        if (!sections.length) return;
+
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                navLinks.forEach((a) => {
+                    a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`);
+                });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        sections.forEach((s) => spy.observe(s));
+    }
+
+    /* =====================================================
+       ANIMAÇÃO DE ENTRADA + SPOTLIGHT NOS CARDS
+    ===================================================== */
+    function initReveal() {
+        const items = $$('.reveal');
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            items.forEach((el) => el.classList.add('visible'));
+            return;
+        }
+
+        // Pequeno atraso em cascata entre irmãos
+        const groups = new Map();
+        items.forEach((el) => {
+            const parent = el.parentElement;
+            const idx = groups.get(parent) || 0;
+            el.style.setProperty('--delay', `${Math.min(idx * 0.07, 0.42)}s`);
+            groups.set(parent, idx + 1);
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        items.forEach((el) => io.observe(el));
+    }
+
+    function initSpotlight() {
+        document.addEventListener('pointermove', (e) => {
+            const card = e.target.closest?.('.card');
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    }
+
+    /* ---------- Inicialização ---------- */
+    initReveal();
+    initNav();
+    initNetwork();
+    initStats();
+    initFilters();
+    initSpotlight();
+    initTyped();
+    initTerminal();
+})();

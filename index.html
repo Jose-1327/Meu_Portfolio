@@ -3,398 +3,507 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio José</title>
+    <title>José Morais | Suporte, Redes & Infraestrutura de TI</title>
+    <meta name="description" content="Portfólio de José Morais — Analista de Suporte Jr. em Porto Alegre/RS. Redes, infraestrutura, Microsoft 365 e segurança da informação.">
+    <meta name="theme-color" content="#050b14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <div class="header-profile">
-        <br>
-        <img src="Foto/Eu.JPEG" alt="Sua Foto de Perfil" class="profile-photo">
-        <h1>José Morais</h1>
-        <p class="title-role"><b>Analista de Suporte Jr. | Emeltec | Shopping TOTAL</b></p>
-        <p class="contact-info">
-            <b><img src="icons/gmail.png" alt="gmail" style="width: 20px; height: 20px; vertical-align: middle;"></b> joseasmorais13@gmail.com | <b><img src="icons/localizacao.png" alt="localizacao" style="width: 20px; height: 20px; vertical-align: middle;"></b>Porto Alegre, RS, Brasil
-        </p>
-        <div class="social-links">
-            <a href="https://wa.me/5551985175505?text=Olá!%20Acessei%20seu%20portfólio%20e%20gostaria%20de%20mais%20informações%20sobre%20seus%20serviços." target="_blank">
-                <img src="icons/whatsapp.png" alt="WhatsApp"> WhatsApp
+
+    <!-- Ícones reutilizáveis -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    </svg>
+
+    <canvas id="network-bg" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ================= NAVEGAÇÃO ================= -->
+    <header class="nav" id="topo">
+        <div class="nav-inner">
+            <a href="#inicio" class="nav-logo" aria-label="Início">
+                <span class="mono">&lt;</span>JM<span class="mono">/&gt;</span>
             </a>
-            <a href="https://www.linkedin.com/in/jos%C3%A9-morais-78b8262a4/" target="_blank">
-                <img src="icons/linkedin.png" alt="LinkedIn"> LinkedIn
-            </a>
-            <a href="https://github.com/Jose-1327" target="_blank">
-                <img src="icons/github.png" alt="GitHub"> GitHub
-            </a>
+            <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#formacao">Formação</a>
+                <a href="#skills">Skills</a>
+                <a href="#experiencia">Experiência</a>
+                <a href="#certificacoes">Certificações</a>
+                <a href="#consultoria">Consultoria</a>
+            </nav>
         </div>
-        <br>
-        <br>
-    <div class="container">
-        <div class="accordion">
-            <div class="accordion-item">
-                <button class="accordion-button">Formação Acadêmica</button>
-                <div class="accordion-content">
-                    <h2>Qualificação Profissional</h2>
-                    <div class="mfa">
-                        <h3>Superior de Técnologia em Redes de Computadores</h3>
-                        <div class="img_form">
-                            <h4><mfa2><img src="icons/logo_senai.jpg" style="width: 60px; height: 60px;"></mfa2>Senai RS<h4>
-                        </div>
-                    </div>
-                    <div class="certification-item">
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Em andamento</p>
-                    </div>
-                    <div class="skills-grid">
-                        <div class="soft-skills">
-                            <div class="formacao">
-                                <ul>
-                                <li>Infraestrutura</li>
-                                <li>Arquitetura de Redes</li>
-                                <li>Switching & Routing</li>
-                                <li>Serviços de Rede</li>
-                                <li>Sistemas Operativos</li>
-                                <li>Cyber Security</li>
-                                <li>Cloud & Virtualização</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <br>
-                    <br>
-                    <div class="mfa">
-                        <h3>Técnico em Informática</h3>
-                        <h4><mfa2><img src="icons/Logo_Mesquita.webp"></mfa2>Escola Técnica José César de Mesquita<h4>
-                    </div>
-                    <div class="certification-item">
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Concluído em Dez 2025</p>
-                    </div>
-                    <div class="skills-grid">
-                        <div class="soft-skills">
-                            <div class="formacao">
-                                <ul>
-                                <li>Fundamentos de Informática</li>
-                                <li>Lógica de Programação e Linguagens</li>
-                                <li>Sistemas Operacionais (Windows, Linux)</li>
-                                <li>Redes de Computadores</li>
-                                <li>Banco de Dados (modelagem, SQL)</li>
-                                <li>Montagem e Manutenção de Computadores</li>
-                                <li>Segurança da Informação</li>
-                                <li>Desenvolvimento Web (HTML, CSS, JavaScript)</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <br>
-                    <br>
-                </div>
-            </div>
-
-            <div class="accordion-item">
-                <button class="accordion-button">Skills</button>
-                <div class="accordion-content">
-                    <h2>Habilidades</h2>
-                    <div class="skills-grid">
-                        <div class="soft-skills">
-                            <h3>Soft Skills</h3>
-                            <ul>
-                                <li>Proatividade</li>
-                                <li>Comunicação Eficaz</li>
-                                <li>Trabalho em Equipe</li>
-                                <li>Resolução de Problemas</li>
-                                <li>Adaptabilidade</li>
-                            </ul>
-                        </div>
-                        <div class="hard-skills">
-                            <h3>Hard Skills</h3>
-                            <div class="hard-skills-grid"> <div class="skill-item">
-                                    <img src="icons/icons8-microsoft-365-50.png" alt="Microsoft 365 Icon">
-                                    <p>Microsoft 365</p>
-                                </div>
-                                <div class="skill-item">
-                                    <img src="icons/microsoft_Administrator.png" alt="Microsoft Administrator Icon">
-                                    <p>Microsoft Administrator</p>
-                                </div>
-                                <div class="skill-item">
-                                    <img src="icons/icons8-microsoft-office-2019-50.png" alt="Microsoft Office 2019 Icon">
-                                    <p>Office</p>
-                                </div>
-                                <div class="skill-item">
-                                    <img src="icons/dropbox.png" alt="Dropbox Icon">
-                                    <p>Dropbox</p>
-                                </div>
-                                <div class="skill-item">
-                                    <img src="icons/icons8-html-50.png" alt="HTML Icon">
-                                    <p>HTML</p>
-                                </div>
-                                <div class="skill-item">
-                                    <img src="icons/icons8-css-50.png" alt="CSS Icon">
-                                    <p>CSS</p>
-                                </div>
-                            </div>
-                    </div>
-                </div>
-                <br>
-                <br>
-            </div>
-        </div>
-            <div class="accordion-item">
-                <button class="accordion-button">Experiências</button>
-                <div class="accordion-content">
-                    <h2>Experiências Profissionais</h2>
-                    <div class="experience-item">
-                        <h3><b>Analista de Suporte Jr.</b></h3>
-                        <p><img src="icons/Emeltec.png" alt="Logo Emeltec" style="width: 80px; height: auto;">   <b>Emeltec • Shopping TOTAL • Tempo integral</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Jan de 2026 - Atualmente</p>
-                        <p><img src="icons/localizacao.png" alt="localizacao" style="width: 20px; height: 20px;">Porto Alegre, Rio Grande do Sul, Brasil</p>
-                        <ul>
-                            <li>Segurança Básica | Redes e Conectividade | Manutenção de Sistemas Operacionais | Suporte técnico | Infraestrutura de tecnologia da informação | Gestão de Acessos e Microsoft Administrador 365</li>
-                        </ul>
-                    </div>
-                    <br>
-                    <div class="experience-item">
-                        <h3><b>Assistente de TI</b></h3>
-                        <p><img src="icons/Emeltec.png" alt="Logo Emeltec" style="width: 80px; height: auto;">   <b>Emeltec • Shopping TOTAL • Tempo integral</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Out de 2024 - Dez de 2025</p>
-                        <p><img src="icons/localizacao.png" alt="localizacao" style="width: 20px; height: 20px;">Porto Alegre, Rio Grande do Sul, Brasil</p>
-                        <ul>
-                            <li>Suporte técnico | Infraestrutura de tecnologia da informação | Administração do Office 365</li>
-                        </ul>
-                    </div>
-                    <br>
-                    <div class="experience-item">
-                        <h3><b>Operador de logística</b></h3>
-                        <p><img src="icons/Jahu.png" alt="Logo Jahu">   <b>JAHU BORRACHAS E AUTO PEÇAS LTDA • Temporário</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Jan de 2024 - Fev de 2024</p>
-                        <p><img src="icons/localizacao.png" alt="localizacao" style="width: 20px; height: 20px;">Porto Alegre, Rio Grande do Sul, Brasil</p>
-                        <ul>
-                            <li>Distribuição e Controle de estoque</li>
-
-                        </ul>
-                    </div>
-                    <br>
-                    <div class="experience-item">
-                        <h3><b>Auxiliar Administrativo</b></h3>
-                        <p><img src="icons/TOTAL.png" alt="Logo TOTAL">   <b>Shopping TOTAL • Aprendiz</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Fev de 2022 - Dez de 2022</p>
-                        <p><img src="icons/localizacao.png" alt="localizacao" style="width: 20px; height: 20px;">Porto Alegre, Rio Grande do Sul, Brasil</p>
-                    <ul>
-                            <li>Almoxarifado | Expedição | cotação para compra de produtos | Compras Organização de Documentos | Atendimento ao cliente | Controle de estoque | Logística | Processos administrativos | Gestão de tempo | Microsoft Office</li>
-                        </ul>
-                    </div>
-                    <br>
-                    <br>
-                </div>
-            </div>
-
-            <div class="accordion-item">
-                <button class="accordion-button">Certificações</button>
-                <div class="accordion-content">
-                    <!-- <h2>Certificações</h2> -->
-                     <div class="certification-item">
-                        <h3><b>Introdução à Cibersegurança</b></h3>
-                        <p><img src="icons/icon_cisco.png" alt="Logo Cisco" style="width: 8%; height: 8%;"><b>Cisco</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Agosto de 2026</p>
-                        <p></p>
-                        <a href="https://www.credly.com/badges/ca3c9684-155b-4080-82a3-0d845814c30a/public_url" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Hackers do Bem - Básico</b></h3>
-                        <p><img src="icons/icon_hackersdobem.png" alt="Logo Hackers do Bem" style="width: 8%; height: 8%;"><b>Hackers do Bem</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Agosto de 2026</p>
-                        <p></p>
-                        <a href="icons/Certificado_-_Bsico.pdf" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Hackers do Bem - Nivelamento</b></h3>
-                        <p><img src="icons/icon_hackersdobem.png" alt="Logo Hackers do Bem" style="width: 8%; height: 8%;"><b>Hackers do Bem</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Agosto de 2026</p>
-                        <p></p>
-                        <a href="icons/Certificado_-_Nivelamento.pdf" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Zabbix Labs Roadshow</b></h3>
-                        <p><img src="icons/icon_Zabbix.webp" alt="Logo ZABBIX" style="width: 8%; height: 8%;"><b>Zabbix</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Nov de 2025</p>
-                        <p></p>
-                        <a href="icons/Certificado Zabbix Labs.pdf" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Formação A partir do zero: iniciante em programação</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 774b5556-205d-4d84-916f-88f2c5882aba</p>
-                        <a href="https://cursos.alura.com.br/degree/certificate/774b5556-205d-4d84-916f-88f2c5882aba?lang" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Gestão Ágil: explorando conceitos da agilidade</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 35ac5e7f-2a31-404a-a1f9-0fce52a2fa0d</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/gestao-agil-conceitos-agilidade/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Git e GitHub: compartilhando e colaborando em projetos</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: b916b1c4-7843-4d7e-bcb6-12ad9698ecc9</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/git-github-compartilhando-colaborando-projetos/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Kanban: análises para implementação</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 92ace5e9-6813-466b-9be7-8e068e080f0a</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/kanban-analises-implementacao/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Lógica de programação: praticando com desafios</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 22d3c520-3fe5-4f5d-8c83-90a35e7b1112</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/logica-programacao-praticando-desafios/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Scrum: agilidade em seu projeto</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: db77fbf6-2e16-4a2f-a9b2-a929b11de3f4</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/agile-scrum/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Aprender a aprender: técnicas para seu autodesenvolvimento</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 300b922e-f26a-484c-be9d-50aa550cc021</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/aprender-a-aprender-tecnicas-para-seu-autodesenvolvimento/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>HTML e CSS: ambientes de desenvolvimento, estrutura de arquivos e tags</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: ffe7624e-9f95-4bef-a72a-350f9bdc75f7</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/html-css-ambiente-arquivos-tags/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Inteligência emocional: práticas para o cotidiano</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 82e8034c-8bad-48c1-942e-cdab6d59a11f</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/inteligencia-emocional/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Lógica de programação: explore funções e listas</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: accaa4e2-07ab-4dab-b16d-f4a352d66583</p>
-                        <a href="https://cursos.alura.com.br/certificate/accaa4e2-07ab-4dab-b16d-f4a352d66583?lang" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Lógica de programação: mergulhe em programação com JavaScript</b></h3>
-                        <p><img src="icons/aluracursos_logo.jpeg" alt="Logo Alura"><b>Alura</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Jul de 2024</p>
-                        <p>ID da Credencial: 89b13d67-c795-49fb-9a0e-a0629f6f0514</p>
-                        <a href="https://cursos.alura.com.br/user/joseasmorais13/course/logica-programacao-mergulhe-programacao-javascript/formalCertificate" target="_blank" class="credential-link">Exibir credencial</a>
-                    </div>
-                    <br>
-                    <div class="certification-item">
-                        <h3><b>Projetos de Sistemas de TI</b></h3>
-                        <p><img src="icons/Fundacao_Bradesco.png" alt="Logo Fundação Bradesco" style="width: 50px; height: auto;"><b>Fundação Bradesco</b></p>
-                        <p><img src="icons/calendario.png" alt="calendario" style="width: 20px; height: 20px;">Emitido em Mai de 2024</p>
-                        <p>ID da Credencial: 7E356A09-FA52-469C-A258-7B89887E2453</p>
-                    </div>
-                    <br>
-                    <br>
-                </div>
-            </div>
-        </div>
-    </div>
-    <br>
-    <br>
-
-    
-
-
-
-
-<br>
-    
-        <h1 style="text-align: center;">Consultoria & Suporte em T.i</h1>
-        
-        <div style="text-align: center;" class="personal-description">
-            Ofereço soluções completas e personalizadas em hardware, infraestrutura de redes e suporte técnico. Com experiência no setor, atuo na resolução de problemas para ambientes residenciais e otimização tecnológica de pequenos negócios, garantindo sempre a máxima performance e continuidade do seu fluxo de conectividade.
-        </div>
-
     </header>
-    <br>
-    <br>
-            <h2>Principais Serviços</h2>
 
-                <div class="hard-skills">
-                    <div class="hard-skills-grid">
-                        <div class="skill-item">
-                            <img src="icons/consultoria/icons8-manutenção-94.png" alt="">
-                            <p>Montagem & Upgrade</p>
-                        </div>
-                        <div class="skill-item">
-                            <img src="icons/consultoria/icons8-wi-fi-connected-94.png" alt="">
-                            <p>Redes Wi-Fi & Cabeadas</p>
-                        </div>
-                        <div class="skill-item">
-                            <img src="icons/consultoria/icons8-serviços-94.png" alt="">
-                            <p>Formatação & Softwares</p>
-                        </div>
-                        <div class="skill-item">
-                            <img src="icons/consultoria/icons8-hdd-94.png" alt="">
-                            <p>Recuperação de Dados</p>
-                        </div>
-                        <div class="skill-item">
-                            <img src="icons/consultoria/icons8-suporte-on-line-94.png" alt="">
-                            <p>Suporte Remoto</p>
-                        </div>
+    <main>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="inicio">
+            <div class="hero-text reveal">
+                <div class="avatar">
+                    <img src="Foto/Eu.JPEG" alt="Foto de José Morais">
+                    <span class="status-dot" title="Disponível"></span>
+                </div>
+
+                <p class="eyebrow mono">&gt; Olá, eu sou</p>
+                <h1 class="hero-name">José <span class="gradient-text">Morais</span></h1>
+                <p class="hero-role mono">
+                    <span class="typed" data-words='["Analista de Suporte Jr.", "Redes & Infraestrutura", "Microsoft 365 Admin", "Cyber Security"]'>Analista de Suporte Jr.</span><span class="caret" aria-hidden="true"></span>
+                </p>
+                <p class="hero-company">Emeltec · Shopping TOTAL</p>
+
+                <ul class="hero-meta">
+                    <li><svg class="ico"><use href="#i-mail"/></svg> joseasmorais13@gmail.com</li>
+                    <li><svg class="ico"><use href="#i-pin"/></svg> Porto Alegre, RS, Brasil</li>
+                </ul>
+
+                <div class="social-links">
+                    <a href="https://wa.me/5551985175505?text=Olá!%20Acessei%20seu%20portfólio%20e%20gostaria%20de%20mais%20informações%20sobre%20seus%20serviços." target="_blank" rel="noopener" class="btn btn-primary">
+                        <img src="icons/whatsapp.png" alt=""> WhatsApp
+                    </a>
+                    <a href="https://www.linkedin.com/in/jos%C3%A9-morais-78b8262a4/" target="_blank" rel="noopener" class="btn btn-ghost">
+                        <img src="icons/linkedin.png" alt=""> LinkedIn
+                    </a>
+                    <a href="https://github.com/Jose-1327" target="_blank" rel="noopener" class="btn btn-ghost">
+                        <img src="icons/github.png" alt=""> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="terminal reveal" aria-label="Terminal com apresentação">
+                <div class="terminal-bar">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="terminal-title mono">jose@portfolio: ~</span>
+                </div>
+                <pre class="terminal-body mono" id="terminal-body"></pre>
+            </div>
+        </section>
+
+        <!-- ================= STATS ================= -->
+        <section class="stats reveal" aria-label="Números">
+            <div class="stat">
+                <span class="stat-num" data-count="years" data-since="2024-10">0</span><span class="stat-suffix">+</span>
+                <span class="stat-label">anos em TI</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num" data-count="certs">0</span>
+                <span class="stat-label">certificações</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num" data-count="jobs">0</span>
+                <span class="stat-label">experiências</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num" data-count="courses">0</span>
+                <span class="stat-label">formações</span>
+            </div>
+        </section>
+
+        <!-- ================= FORMAÇÃO ================= -->
+        <section class="section" id="formacao">
+            <div class="section-head reveal">
+                <span class="section-num mono">01.</span>
+                <h2>Formação Acadêmica</h2>
+            </div>
+
+            <div class="edu-grid">
+                <article class="card edu-card reveal">
+                    <div class="card-top">
+                        <img class="logo-chip" src="icons/logo_senai.jpg" alt="Logo Senai RS">
+                        <span class="badge badge-live"><span class="pulse"></span>Em andamento</span>
+                    </div>
+                    <h3>Superior de Tecnologia em Redes de Computadores</h3>
+                    <p class="card-sub">Senai RS</p>
+                    <ul class="tags">
+                        <li>Infraestrutura</li>
+                        <li>Arquitetura de Redes</li>
+                        <li>Switching &amp; Routing</li>
+                        <li>Serviços de Rede</li>
+                        <li>Sistemas Operacionais</li>
+                        <li>Cyber Security</li>
+                        <li>Cloud &amp; Virtualização</li>
+                    </ul>
+                </article>
+
+                <article class="card edu-card reveal">
+                    <div class="card-top">
+                        <img class="logo-chip" src="icons/Logo_Mesquita.webp" alt="Logo Escola Técnica José César de Mesquita">
+                        <span class="badge badge-done"><svg class="ico"><use href="#i-check"/></svg>Concluído em Dez 2025</span>
+                    </div>
+                    <h3>Técnico em Informática</h3>
+                    <p class="card-sub">Escola Técnica José César de Mesquita</p>
+                    <ul class="tags">
+                        <li>Fundamentos de Informática</li>
+                        <li>Lógica de Programação e Linguagens</li>
+                        <li>Sistemas Operacionais (Windows, Linux)</li>
+                        <li>Redes de Computadores</li>
+                        <li>Banco de Dados (modelagem, SQL)</li>
+                        <li>Montagem e Manutenção de Computadores</li>
+                        <li>Segurança da Informação</li>
+                        <li>Desenvolvimento Web (HTML, CSS, JavaScript)</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section class="section" id="skills">
+            <div class="section-head reveal">
+                <span class="section-num mono">02.</span>
+                <h2>Habilidades</h2>
+            </div>
+
+            <div class="skills-layout">
+                <div class="card reveal">
+                    <h3 class="card-title mono">// hard_skills</h3>
+                    <div class="tool-grid">
+                        <div class="tool"><img src="icons/icons8-microsoft-365-50.png" alt=""><span>Microsoft 365</span></div>
+                        <div class="tool"><img src="icons/microsoft_Administrator.png" alt=""><span>Microsoft Administrator</span></div>
+                        <div class="tool"><img src="icons/icons8-microsoft-office-2019-50.png" alt=""><span>Office</span></div>
+                        <div class="tool"><img src="icons/dropbox.png" alt=""><span>Dropbox</span></div>
+                        <div class="tool"><img src="icons/icons8-html-50.png" alt=""><span>HTML</span></div>
+                        <div class="tool"><img src="icons/icons8-css-50.png" alt=""><span>CSS</span></div>
                     </div>
                 </div>
-            <br>
-            <br>
-            
-                    <h2 style="text-align: center;">Por que me contratar?</h2>
-            <section class="vantagens"> 
-                <ul class="lista-vantagens">
-                    <li><strong>Transparência:</strong> Orçamentos detalhados sem letras miúdas.</li>
-                    <li><strong>Experiência Corporativa:</strong> Padrão de grandes empresas no seu negócio.</li>
-                    <li><strong>Agilidade:</strong> Atendimento com horários agendados.</li>
-                </ul>
-            </section>
-            <br>
 
-<link rel="stylesheet" href="style.css">
+                <div class="card reveal">
+                    <h3 class="card-title mono">// soft_skills</h3>
+                    <ul class="tags tags-lg">
+                        <li>Proatividade</li>
+                        <li>Comunicação Eficaz</li>
+                        <li>Trabalho em Equipe</li>
+                        <li>Resolução de Problemas</li>
+                        <li>Adaptabilidade</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-<div class="botao_consultoria">
-    <a href="https://wa.me/5551985175505?text=Olá!%20Acessei%20seu%20portfólio%20e%20gostaria%20de%20mais%20informações%20sobre%20seus%20serviços." class="btn-animado-exclusivo">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        Suporte Técnico Agora!
-    </a>
-</div>
-<br>
+        <!-- ================= EXPERIÊNCIA ================= -->
+        <section class="section" id="experiencia">
+            <div class="section-head reveal">
+                <span class="section-num mono">03.</span>
+                <h2>Experiências Profissionais</h2>
+            </div>
 
-    <div class="eu">
-        <h6><i>© 2026 José Morais - Tecnologia da Informação</i></h6>
-    </div>
+            <ol class="timeline">
+                <li class="timeline-item current reveal">
+                    <article class="card">
+                        <div class="job-head">
+                            <img class="logo-chip" src="icons/Emeltec.png" alt="Logo Emeltec">
+                            <div>
+                                <h3>Analista de Suporte Jr. <span class="badge badge-live"><span class="pulse"></span>Atual</span></h3>
+                                <p class="card-sub">Emeltec · Shopping TOTAL · Tempo integral</p>
+                            </div>
+                        </div>
+                        <ul class="job-meta">
+                            <li><svg class="ico"><use href="#i-calendar"/></svg>Jan de 2026 – Atualmente</li>
+                            <li><svg class="ico"><use href="#i-pin"/></svg>Porto Alegre, RS</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>Segurança Básica</li>
+                            <li>Redes e Conectividade</li>
+                            <li>Manutenção de Sistemas Operacionais</li>
+                            <li>Suporte técnico</li>
+                            <li>Infraestrutura de TI</li>
+                            <li>Gestão de Acessos</li>
+                            <li>Microsoft 365 Admin</li>
+                        </ul>
+                    </article>
+                </li>
 
-    <script src="menu.js"></script>
+                <li class="timeline-item reveal">
+                    <article class="card">
+                        <div class="job-head">
+                            <img class="logo-chip" src="icons/Emeltec.png" alt="Logo Emeltec">
+                            <div>
+                                <h3>Assistente de TI</h3>
+                                <p class="card-sub">Emeltec · Shopping TOTAL · Tempo integral</p>
+                            </div>
+                        </div>
+                        <ul class="job-meta">
+                            <li><svg class="ico"><use href="#i-calendar"/></svg>Out de 2024 – Dez de 2025</li>
+                            <li><svg class="ico"><use href="#i-pin"/></svg>Porto Alegre, RS</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>Suporte técnico</li>
+                            <li>Infraestrutura de TI</li>
+                            <li>Administração do Office 365</li>
+                        </ul>
+                    </article>
+                </li>
+
+                <li class="timeline-item reveal">
+                    <article class="card">
+                        <div class="job-head">
+                            <img class="logo-chip" src="icons/Jahu.png" alt="Logo Jahu">
+                            <div>
+                                <h3>Operador de Logística</h3>
+                                <p class="card-sub">Jahu Borrachas e Auto Peças LTDA · Temporário</p>
+                            </div>
+                        </div>
+                        <ul class="job-meta">
+                            <li><svg class="ico"><use href="#i-calendar"/></svg>Jan de 2024 – Fev de 2024</li>
+                            <li><svg class="ico"><use href="#i-pin"/></svg>Porto Alegre, RS</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>Distribuição</li>
+                            <li>Controle de estoque</li>
+                        </ul>
+                    </article>
+                </li>
+
+                <li class="timeline-item reveal">
+                    <article class="card">
+                        <div class="job-head">
+                            <img class="logo-chip" src="icons/TOTAL.png" alt="Logo Shopping TOTAL">
+                            <div>
+                                <h3>Auxiliar Administrativo</h3>
+                                <p class="card-sub">Shopping TOTAL · Aprendiz</p>
+                            </div>
+                        </div>
+                        <ul class="job-meta">
+                            <li><svg class="ico"><use href="#i-calendar"/></svg>Fev de 2022 – Dez de 2022</li>
+                            <li><svg class="ico"><use href="#i-pin"/></svg>Porto Alegre, RS</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>Almoxarifado</li>
+                            <li>Expedição</li>
+                            <li>Cotação e compras</li>
+                            <li>Organização de documentos</li>
+                            <li>Atendimento ao cliente</li>
+                            <li>Controle de estoque</li>
+                            <li>Logística</li>
+                            <li>Processos administrativos</li>
+                            <li>Gestão de tempo</li>
+                            <li>Microsoft Office</li>
+                        </ul>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ================= CERTIFICAÇÕES ================= -->
+        <section class="section" id="certificacoes">
+            <div class="section-head reveal">
+                <span class="section-num mono">04.</span>
+                <h2>Certificações</h2>
+            </div>
+
+            <div class="filters reveal" role="group" aria-label="Filtrar certificações por instituição"></div>
+
+            <div class="cert-grid">
+                <article class="card cert reveal" data-issuer="Cisco">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/icon_cisco.png" alt="Logo Cisco">
+                        <span class="cert-date mono">Ago 2026</span>
+                    </div>
+                    <h3>Introdução à Cibersegurança</h3>
+                    <p class="card-sub">Cisco</p>
+                    <a href="https://www.credly.com/badges/ca3c9684-155b-4080-82a3-0d845814c30a/public_url" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Hackers do Bem">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/icon_hackersdobem.png" alt="Logo Hackers do Bem">
+                        <span class="cert-date mono">Ago 2026</span>
+                    </div>
+                    <h3>Hackers do Bem – Básico</h3>
+                    <p class="card-sub">Hackers do Bem</p>
+                    <a href="icons/Certificado_-_Bsico.pdf" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Hackers do Bem">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/icon_hackersdobem.png" alt="Logo Hackers do Bem">
+                        <span class="cert-date mono">Ago 2026</span>
+                    </div>
+                    <h3>Hackers do Bem – Nivelamento</h3>
+                    <p class="card-sub">Hackers do Bem</p>
+                    <a href="icons/Certificado_-_Nivelamento.pdf" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Zabbix">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/icon_Zabbix.webp" alt="Logo Zabbix">
+                        <span class="cert-date mono">Nov 2025</span>
+                    </div>
+                    <h3>Zabbix Labs Roadshow</h3>
+                    <p class="card-sub">Zabbix</p>
+                    <a href="icons/Certificado%20Zabbix%20Labs.pdf" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Formação A partir do zero: iniciante em programação</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/degree/certificate/774b5556-205d-4d84-916f-88f2c5882aba?lang" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Gestão Ágil: explorando conceitos da agilidade</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/gestao-agil-conceitos-agilidade/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Git e GitHub: compartilhando e colaborando em projetos</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/git-github-compartilhando-colaborando-projetos/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Kanban: análises para implementação</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/kanban-analises-implementacao/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Lógica de programação: praticando com desafios</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/logica-programacao-praticando-desafios/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Scrum: agilidade em seu projeto</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/agile-scrum/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Aprender a aprender: técnicas para seu autodesenvolvimento</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/aprender-a-aprender-tecnicas-para-seu-autodesenvolvimento/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>HTML e CSS: ambientes de desenvolvimento, estrutura de arquivos e tags</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/html-css-ambiente-arquivos-tags/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Inteligência emocional: práticas para o cotidiano</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/inteligencia-emocional/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Lógica de programação: explore funções e listas</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/certificate/accaa4e2-07ab-4dab-b16d-f4a352d66583?lang" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Alura">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/aluracursos_logo.jpeg" alt="Logo Alura">
+                        <span class="cert-date mono">Jul 2024</span>
+                    </div>
+                    <h3>Lógica de programação: mergulhe em programação com JavaScript</h3>
+                    <p class="card-sub">Alura</p>
+                    <a href="https://cursos.alura.com.br/user/joseasmorais13/course/logica-programacao-mergulhe-programacao-javascript/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
+                </article>
+
+                <article class="card cert reveal" data-issuer="Fundação Bradesco">
+                    <div class="card-top">
+                        <img class="logo-chip sm" src="icons/Fundacao_Bradesco.png" alt="Logo Fundação Bradesco">
+                        <span class="cert-date mono">Mai 2024</span>
+                    </div>
+                    <h3>Projetos de Sistemas de TI</h3>
+                    <p class="card-sub">Fundação Bradesco</p>
+                    <p class="cert-id mono">ID: 7E356A09-FA52-469C-A258-7B89887E2453</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= CONSULTORIA ================= -->
+        <section class="section" id="consultoria">
+            <div class="section-head reveal">
+                <span class="section-num mono">05.</span>
+                <h2>Consultoria &amp; Suporte em TI</h2>
+            </div>
+
+            <p class="lead reveal">
+                Ofereço soluções completas e personalizadas em hardware, infraestrutura de redes e suporte técnico.
+                Atendo ambientes residenciais e pequenos negócios, com foco em performance e continuidade da sua conectividade.
+            </p>
+
+            <div class="service-grid">
+                <div class="service reveal"><img src="icons/consultoria/icons8-manutenção-94.png" alt=""><span>Montagem &amp; Upgrade</span></div>
+                <div class="service reveal"><img src="icons/consultoria/icons8-wi-fi-connected-94.png" alt=""><span>Redes Wi-Fi &amp; Cabeadas</span></div>
+                <div class="service reveal"><img src="icons/consultoria/icons8-serviços-94.png" alt=""><span>Formatação &amp; Softwares</span></div>
+                <div class="service reveal"><img src="icons/consultoria/icons8-hdd-94.png" alt=""><span>Recuperação de Dados</span></div>
+                <div class="service reveal"><img src="icons/consultoria/icons8-suporte-on-line-94.png" alt=""><span>Suporte Remoto</span></div>
+            </div>
+
+            <div class="cta-row reveal">
+                <a href="https://wa.me/5551985175505?text=Olá!%20Acessei%20seu%20portfólio%20e%20gostaria%20de%20mais%20informações%20sobre%20seus%20serviços." target="_blank" rel="noopener" class="btn-neon">
+                    <span></span><span></span><span></span><span></span>
+                    Suporte Técnico Agora!
+                </a>
+                <a href="consultoria.html" class="link-arrow">Ver detalhes da consultoria <svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="mono">© <span id="ano">2026</span> José Morais — Tecnologia da Informação</p>
+    </footer>
+
+    <a href="#inicio" class="to-top" aria-label="Voltar ao topo"><svg class="ico"><use href="#i-up"/></svg></a>
+
+    <script src="main.js"></script>
 </body>
+</html>
