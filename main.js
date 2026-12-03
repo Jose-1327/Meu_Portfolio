@@ -200,7 +200,7 @@
                 return Math.max(1, Math.floor(months / 12));
             }
             case 'certs':   return $$('.cert').length;
-            case 'jobs':    return $$('.timeline-item').length;
+            case 'jobs':    return $$('.timeline-item:not(.grouped), .job-role').length;
             case 'courses': return $$('.edu-card').length;
             default:        return 0;
         }
