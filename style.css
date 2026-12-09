@@ -210,86 +210,108 @@ ul, ol {
     text-decoration: none;
 }
 
+/* Logo: hexágono (nó de rede) com "JM" e três pontos de conexão */
 .logo-mark {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
     color: var(--accent);
-    background: rgba(34, 211, 238, 0.10);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.15);
 }
 
-.logo-mark .ico {
-    width: 18px;
-    height: 18px;
+.logo-hex {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.18));
+    transition: filter 0.3s ease;
 }
 
-/* Monograma "JM" — letras desenhadas como topologia de rede */
-.logo-mark .logo-jm {
-    width: 24px;
-    height: 24px;
-    stroke-width: 2;
+.logo-hex .hex {
+    fill: rgba(34, 211, 238, 0.10);
+    stroke: currentColor;
+    stroke-opacity: 0.6;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition: stroke-opacity 0.3s ease;
 }
 
-.logo-jm .jm-link {
-    stroke-width: 1.6;
-    stroke-dasharray: 1.2 2;
-    opacity: 0.8;
+.logo-hex .hex-nodes circle {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s ease;
 }
 
-.logo-jm .jm-nodes circle {
-    fill: var(--bg-2);
-    stroke-width: 1.6;
+.logo-hex text {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 11px;
 }
 
-/* Fluxo de dados percorrendo os links (só no hover) */
-.logo-jm .jm-flow {
-    stroke: var(--text);
-    stroke-width: 1.4;
-    stroke-dasharray: 2 10;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+.nav-logo:hover .logo-hex {
+    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
 }
 
-.logo-mark {
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+.nav-logo:hover .logo-hex .hex {
+    stroke-opacity: 1;
 }
 
-.nav-logo:hover .logo-mark {
-    border-color: var(--accent);
-    box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+.nav-logo:hover .logo-hex .hex-nodes circle {
+    transform: scale(1.35);
 }
 
-.nav-logo:hover .jm-flow {
-    opacity: 0.9;
-    animation: jm-flow 1.2s linear infinite;
-}
-
-@keyframes jm-flow {
-    to { stroke-dashoffset: -12; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-logo:hover .jm-flow { animation: none; opacity: 0; }
-}
-
+/* Menu como topologia em barramento: uma linha (bus) liga todos os itens,
+   cada item é um nó; o nó da seção atual fica aceso. */
 .nav-links {
+    position: relative;
     display: flex;
-    gap: 4px;
+    gap: 2px;
+}
+
+.nav-links::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 3px;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(34, 211, 238, 0.22) 8%,
+        rgba(34, 211, 238, 0.22) 92%,
+        transparent);
+    pointer-events: none;
 }
 
 .nav-links a {
     position: relative;
-    padding: 8px 12px;
-    font-size: 0.9rem;
+    padding: 8px 11px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     font-weight: 500;
+    letter-spacing: 0.01em;
     color: var(--muted);
     text-decoration: none;
     border-radius: 8px;
     transition: color 0.2s ease, background 0.2s ease;
+}
+
+/* nó */
+.nav-links a::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid rgba(34, 211, 238, 0.35);
+    background: var(--bg);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-links a:hover {
@@ -297,20 +319,28 @@ ul, ol {
     background: rgba(148, 197, 255, 0.06);
 }
 
+.nav-links a:hover::before {
+    border-color: var(--accent);
+}
+
 .nav-links a.active {
     color: var(--accent);
 }
 
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 2px;
-    height: 2px;
-    border-radius: 2px;
+.nav-links a.active::before {
+    border-color: var(--accent);
     background: var(--accent);
     box-shadow: 0 0 8px var(--accent);
+    animation: nav-node-pulse 2s ease-in-out infinite;
+}
+
+@keyframes nav-node-pulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(34, 211, 238, 0.8); }
+    50%      { box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 0 12px rgba(34, 211, 238, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-links a.active::before { animation: none; }
 }
 
 .nav-toggle {
@@ -1691,12 +1721,28 @@ main {
         transform: none;
     }
 
-    .nav-links a {
-        padding: 12px 14px;
+    /* barramento vertical no menu mobile */
+    .nav-links::before {
+        left: 23px;
+        right: auto;
+        top: 22px;
+        bottom: 22px;
+        width: 1px;
+        height: auto;
+        background: rgba(34, 211, 238, 0.22);
     }
 
-    .nav-links a.active::after {
-        display: none;
+    .nav-links a {
+        padding: 12px 14px 12px 36px;
+        font-size: 0.88rem;
+    }
+
+    .nav-links a::before {
+        left: 10px;
+        bottom: auto;
+        top: 50%;
+        margin-left: 0;
+        margin-top: -3.5px;
     }
 
     .edu-grid,
