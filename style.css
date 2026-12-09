@@ -247,7 +247,8 @@ ul, ol {
     fill: currentColor;
     font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 13.5px;
+    letter-spacing: -0.4px;
 }
 
 .nav-logo:hover .logo-hex {
@@ -1506,6 +1507,52 @@ main {
 
 .cert-link:hover .ico {
     transform: translate(3px, -3px);
+}
+
+/* "Ver mais" dos cursos — só aparece em telas pequenas */
+.cert-more {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .cert-grid.collapsed .cert.over {
+        display: none;
+    }
+
+    .cert-more:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 18px;
+        padding: 13px 16px;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--accent);
+        background: rgba(34, 211, 238, 0.06);
+        border: 1px dashed var(--border-strong);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cert-more:hover,
+    .cert-more:focus-visible {
+        background: rgba(34, 211, 238, 0.12);
+        border-color: var(--accent);
+    }
+
+    /* seta para baixo quando recolhido, para cima quando expandido */
+    .cert-more .ico {
+        transform: rotate(180deg);
+        transition: transform 0.25s ease;
+    }
+
+    .cert-more[aria-expanded="true"] .ico {
+        transform: none;
+    }
 }
 
 .cert-id {

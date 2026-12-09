@@ -3,5 +3,5 @@
   <g fill="#22d3ee">
     <circle cx="17" cy="1.8" r="1.6"/><circle cx="30.3" cy="24.6" r="1.6"/><circle cx="3.7" cy="24.6" r="1.6"/>
   </g>
-  <text x="17" y="21.8" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-weight="700" font-size="12" fill="#22d3ee">JM</text>
+  <text x="17" y="22.8" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-weight="700" font-size="14" letter-spacing="-0.5" fill="#22d3ee">JM</text>
 </svg>

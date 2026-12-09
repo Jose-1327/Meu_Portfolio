@@ -240,12 +240,50 @@
     }
 
     /* =====================================================
-       FILTROS DE CERTIFICAÇÕES
+       FILTROS DE CURSOS + "VER MAIS" (telas pequenas)
     ===================================================== */
     function initFilters() {
         const bar = $('.filters');
         const certs = $$('.cert');
         if (!bar || !certs.length) return;
+
+        // Em telas pequenas, mostra só os primeiros cursos; o CSS esconde os
+        // marcados com .over enquanto a grade estiver .collapsed.
+        const LIMIT = 4;
+        const grid = $('#cert-grid');
+        const more = $('.cert-more');
+        const moreLabel = more && $('.cert-more-label', more);
+        let expanded = false;
+
+        function updateMore() {
+            if (!grid || !more) return;
+            const shown = certs.filter((c) => !c.classList.contains('hidden'));
+            certs.forEach((c) => c.classList.remove('over'));
+            shown.forEach((c, i) => c.classList.toggle('over', i >= LIMIT));
+            const extra = shown.length - LIMIT;
+            grid.classList.toggle('collapsed', !expanded);
+            more.hidden = extra <= 0;
+            more.setAttribute('aria-expanded', String(expanded));
+            moreLabel.textContent = expanded ? 'Ver menos' : `Ver mais (${extra})`;
+        }
+
+        if (more) {
+            more.addEventListener('click', () => {
+                expanded = !expanded;
+                updateMore();
+                if (expanded) {
+                    // os cards revelados entram com a animação de "pop"
+                    $$('.cert.over', grid).forEach((c) => {
+                        c.classList.add('visible');
+                        c.classList.remove('pop');
+                        void c.offsetWidth;
+                        c.classList.add('pop');
+                    });
+                } else {
+                    $('#certificacoes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
 
         const counts = new Map([['Todos', certs.length]]);
         certs.forEach((c) => {
@@ -281,7 +319,12 @@
                     c.classList.add('pop');
                 }
             });
+
+            expanded = false;
+            updateMore();
         });
+
+        updateMore();
     }
 
     /* =====================================================

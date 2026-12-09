@@ -45,7 +45,7 @@
     <header class="nav">
         <div class="nav-inner">
             <a href="#inicio" class="nav-logo" aria-label="Início">
-                <span class="logo-mark"><svg class="logo-hex" viewBox="0 0 34 34" aria-hidden="true"><path class="hex" d="M17 1.5 30.5 9.3v15.4L17 32.5 3.5 24.7V9.3z"/><g class="hex-nodes"><circle cx="17" cy="1.5" r="1.4"/><circle cx="30.5" cy="24.7" r="1.4"/><circle cx="3.5" cy="24.7" r="1.4"/></g><text x="17" y="21.5" text-anchor="middle">JM</text></svg></span>
+                <span class="logo-mark"><svg class="logo-hex" viewBox="0 0 34 34" aria-hidden="true"><path class="hex" d="M17 1.5 30.5 9.3v15.4L17 32.5 3.5 24.7V9.3z"/><g class="hex-nodes"><circle cx="17" cy="1.5" r="1.4"/><circle cx="30.5" cy="24.7" r="1.4"/><circle cx="3.5" cy="24.7" r="1.4"/></g><text x="17" y="22.6" text-anchor="middle">JM</text></svg></span>
                 José Morais
             </a>
             <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
@@ -58,7 +58,7 @@
                 <a href="#formacao">Formação</a>
                 <a href="#skills">Skills</a>
                 <a href="#publicacoes">Publicações</a>
-                <a href="#certificacoes">Certificações</a>
+                <a href="#certificacoes">Cursos</a>
                 <a href="#consultoria">Consultoria</a>
             </nav>
         </div>
@@ -178,7 +178,7 @@
             </div>
             <div class="stat">
                 <span class="stat-num" data-count="certs">0</span>
-                <span class="stat-label">certificações</span>
+                <span class="stat-label">cursos complementares</span>
             </div>
             <div class="stat">
                 <span class="stat-num" data-count="jobs">0</span>
@@ -464,16 +464,16 @@
             <a class="post-more reveal" href="https://www.linkedin.com/in/jos%C3%A9-morais-78b8262a4/recent-activity/all/" target="_blank" rel="noopener">Ver todas as publicações no LinkedIn <svg class="ico"><use href="#i-arrow"/></svg></a>
         </section>
 
-        <!-- ================= CERTIFICAÇÕES ================= -->
+        <!-- ================= CURSOS COMPLEMENTARES ================= -->
         <section class="section" id="certificacoes">
             <div class="section-head reveal">
                 <span class="section-icon"><svg class="ico"><use href="#i-award"/></svg></span>
-                <h2>Certificações</h2>
+                <h2>Cursos Complementares</h2>
             </div>
 
-            <div class="filters reveal" role="group" aria-label="Filtrar certificações por instituição"></div>
+            <div class="filters reveal" role="group" aria-label="Filtrar cursos por instituição"></div>
 
-            <div class="cert-grid">
+            <div class="cert-grid" id="cert-grid">
                 <article class="card cert reveal" data-issuer="Cisco">
                     <div class="card-top">
                         <img class="logo-chip sm" src="icons/icon_cisco.png" alt="Logo Cisco">
@@ -634,6 +634,7 @@
                     <a href="https://cursos.alura.com.br/user/joseasmorais13/course/html-css-ambiente-arquivos-tags/formalCertificate" target="_blank" rel="noopener" class="cert-link">Exibir credencial <svg class="ico"><use href="#i-arrow"/></svg></a>
                 </article>
             </div>
+            <button type="button" class="cert-more" aria-controls="cert-grid" aria-expanded="false" hidden><span class="cert-more-label">Ver mais</span><svg class="ico"><use href="#i-up"/></svg></button>
         </section>
 
         <!-- ================= CONSULTORIA ================= -->
