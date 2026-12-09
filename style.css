@@ -227,18 +227,31 @@ ul, ol {
     height: 18px;
 }
 
-/* Monograma "JM" */
+/* Monograma "JM" — letras desenhadas como topologia de rede */
 .logo-mark .logo-jm {
     width: 24px;
     height: 24px;
-    stroke-width: 2.6;
+    stroke-width: 2;
 }
 
-.logo-jm .logo-node {
-    fill: var(--accent-2);
-    stroke: none;
-    filter: drop-shadow(0 0 3px rgba(0, 255, 204, 0.7));
-    transition: filter 0.3s ease;
+.logo-jm .jm-link {
+    stroke-width: 1.6;
+    stroke-dasharray: 1.2 2;
+    opacity: 0.8;
+}
+
+.logo-jm .jm-nodes circle {
+    fill: var(--bg-2);
+    stroke-width: 1.6;
+}
+
+/* Fluxo de dados percorrendo os links (só no hover) */
+.logo-jm .jm-flow {
+    stroke: var(--text);
+    stroke-width: 1.4;
+    stroke-dasharray: 2 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .logo-mark {
@@ -250,8 +263,17 @@ ul, ol {
     box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
 }
 
-.nav-logo:hover .logo-node {
-    filter: drop-shadow(0 0 6px rgba(0, 255, 204, 1));
+.nav-logo:hover .jm-flow {
+    opacity: 0.9;
+    animation: jm-flow 1.2s linear infinite;
+}
+
+@keyframes jm-flow {
+    to { stroke-dashoffset: -12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-logo:hover .jm-flow { animation: none; opacity: 0; }
 }
 
 .nav-links {
