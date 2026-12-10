@@ -41,7 +41,9 @@
             canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            const count = Math.min(90, Math.floor((w * h) / 16000));
+            // Menos nós em telas pequenas: o custo cresce com o quadrado da quantidade
+            const max = w < 768 ? 36 : 90;
+            const count = Math.min(max, Math.floor((w * h) / 16000));
             nodes = Array.from({ length: count }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
@@ -422,7 +424,7 @@
 
     function initSpotlight() {
         document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest?.('.card');
+            const card = e.target.closest?.('.card-link');
             if (!card) return;
             const r = card.getBoundingClientRect();
             card.style.setProperty('--mx', `${e.clientX - r.left}px`);
