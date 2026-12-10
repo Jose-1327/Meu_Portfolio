@@ -209,57 +209,26 @@ ul, ol {
     text-decoration: none;
 }
 
-/* Logo: hexágono (nó de rede) com "JM" e três pontos de conexão */
+/* Logo JM (icons/logo-jm.png): mantém o fundo claro original num quadrado
+   arredondado, porque o azul do desenho perde contraste direto no fundo escuro */
 .logo-mark {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    color: var(--accent);
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(148, 197, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.logo-hex {
+.logo-mark img {
     width: 100%;
     height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.18));
-    transition: filter 0.3s ease;
 }
 
-.logo-hex .hex {
-    fill: rgba(34, 211, 238, 0.10);
-    stroke: currentColor;
-    stroke-opacity: 0.6;
-    stroke-width: 1;
-    stroke-linejoin: round;
-    transition: stroke-opacity 0.3s ease;
-}
-
-.logo-hex .hex-nodes circle {
-    fill: currentColor;
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.3s ease;
-}
-
-.logo-hex text {
-    fill: currentColor;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 13.5px;
-    letter-spacing: -0.4px;
-}
-
-.nav-logo:hover .logo-hex {
-    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
-}
-
-.nav-logo:hover .logo-hex .hex {
-    stroke-opacity: 1;
-}
-
-.nav-logo:hover .logo-hex .hex-nodes circle {
-    transform: scale(1.35);
+.nav-logo:hover .logo-mark {
+    box-shadow: 0 0 0 1px var(--border-strong), 0 0 18px rgba(34, 211, 238, 0.35);
 }
 
 /* Menu como topologia em barramento: uma linha (bus) liga todos os itens,
