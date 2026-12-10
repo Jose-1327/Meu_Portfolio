@@ -2184,8 +2184,11 @@ main {
         margin-top: var(--space-6);
     }
 
+    /* pilar 3 centralizado, com a mesma largura dos outros dois */
     .pillar:last-child {
         grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - var(--space-4)) / 2);
     }
 
     .pillar {
