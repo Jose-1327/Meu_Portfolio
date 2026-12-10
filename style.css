@@ -209,8 +209,8 @@ ul, ol {
     text-decoration: none;
 }
 
-/* Logo JM (icons/logo-jm.png, fundo transparente). O brilho ciano
-   dá leitura ao azul fino sobre o fundo escuro sem alterar as cores. */
+/* Logo JM (icons/logo-jm.png): fundo transparente, letras no verde
+   do site (--accent-2) e leve brilho da mesma cor. */
 .logo-mark {
     display: block;
     width: 44px;
@@ -221,12 +221,12 @@ ul, ol {
 .logo-mark img {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.35));
+    filter: drop-shadow(0 0 5px rgba(0, 255, 204, 0.3));
     transition: filter 0.3s ease, transform 0.3s ease;
 }
 
 .nav-logo:hover .logo-mark img {
-    filter: drop-shadow(0 0 9px rgba(34, 211, 238, 0.6));
+    filter: drop-shadow(0 0 9px rgba(0, 255, 204, 0.55));
     transform: scale(1.05);
 }
 
@@ -2001,8 +2001,39 @@ main {
     .noc-status {
         display: none;
     }
+
+    /* Áreas de atuação compactas, duas por fileira */
     .area-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+    }
+
+    .area.card {
+        padding: var(--space-3);
+        border-radius: 14px;
+    }
+
+    .area-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: var(--space-3);
+        border-radius: 10px;
+    }
+
+    .area-icon .ico {
+        width: 18px;
+        height: 18px;
+    }
+
+    .area h3 {
+        font-size: var(--fs-sm);
+        line-height: 1.3;
+    }
+
+    .area p {
+        margin-top: 6px;
+        font-size: var(--fs-xs);
+        line-height: 1.5;
     }
 
     .quote {
