@@ -122,11 +122,6 @@ ul, ol {
     padding: 0;
     list-style: none;
 }
-
-.mono {
-    font-family: var(--font-mono);
-}
-
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -147,25 +142,6 @@ ul, ol {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
-.ico-lg {
-    width: 22px;
-    height: 22px;
-}
-
-.gradient-text {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gradient-shift 8s linear infinite;
-}
-
-@keyframes gradient-shift {
-    to { background-position: 300% 0; }
-}
-
 /* =========================================================
    FUNDO ANIMADO + PROGRESSO
 ========================================================= */
@@ -437,79 +413,6 @@ ul, ol {
     background: rgba(34, 211, 238, 0.08);
 }
 
-.link-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--accent);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.link-arrow:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-/* Botão neon com luz percorrendo a borda */
-.btn-neon {
-    position: relative;
-    display: inline-block;
-    padding: 16px 32px;
-    overflow: hidden;
-    color: var(--accent-2);
-    font-family: var(--font-head);
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid rgba(0, 255, 204, 0.4);
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.25);
-    transition: 0.35s ease;
-}
-
-.btn-neon:hover {
-    color: #03120f;
-    background: var(--accent-2);
-    box-shadow: 0 0 10px var(--accent-2), 0 0 32px rgba(0, 255, 204, 0.35);
-    transform: translateY(-3px);
-}
-
-.btn-neon span {
-    position: absolute;
-    display: block;
-}
-
-.btn-neon span:nth-child(1) {
-    top: 0; left: -100%; width: 100%; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent-2));
-    animation: luz-topo 2s linear infinite;
-}
-
-.btn-neon span:nth-child(2) {
-    top: -100%; right: 0; width: 2px; height: 100%;
-    background: linear-gradient(180deg, transparent, var(--accent-2));
-    animation: luz-direita 2s linear infinite 0.5s;
-}
-
-.btn-neon span:nth-child(3) {
-    bottom: 0; right: -100%; width: 100%; height: 2px;
-    background: linear-gradient(270deg, transparent, var(--accent-2));
-    animation: luz-baixo 2s linear infinite 1s;
-}
-
-.btn-neon span:nth-child(4) {
-    bottom: -100%; left: 0; width: 2px; height: 100%;
-    background: linear-gradient(360deg, transparent, var(--accent-2));
-    animation: luz-esquerda 2s linear infinite 1.5s;
-}
-
-@keyframes luz-topo     { 0% { left: -100%; }   50%, 100% { left: 100%; } }
-@keyframes luz-direita  { 0% { top: -100%; }    50%, 100% { top: 100%; } }
-@keyframes luz-baixo    { 0% { right: -100%; }  50%, 100% { right: 100%; } }
-@keyframes luz-esquerda { 0% { bottom: -100%; } 50%, 100% { bottom: 100%; } }
-
 /* =========================================================
    HERO
 ========================================================= */
@@ -528,18 +431,6 @@ main {
     gap: var(--space-7);
     padding: var(--space-6) 0 var(--space-7);
 }
-
-.hero-center {
-    min-height: min(60vh, 520px);
-    grid-template-columns: 1fr;
-    text-align: center;
-}
-
-.hero-center .lead {
-    margin-left: auto;
-    margin-right: auto;
-}
-
 .avatar {
     position: relative;
     width: 112px;
@@ -1106,16 +997,6 @@ main {
     background: rgba(148, 197, 255, 0.06);
     border: 1px solid var(--border);
 }
-
-.tags-lg {
-    margin-top: 0;
-}
-
-.tags-lg li {
-    padding: 8px 14px;
-    font-size: var(--fs-sm);
-}
-
 /* =========================================================
    FORMAÇÃO / SKILLS
 ========================================================= */
@@ -1580,85 +1461,6 @@ main {
    CONSULTORIA
 ========================================================= */
 
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-}
-
-.service {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 22px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    text-align: center;
-    font-size: var(--fs-sm);
-    font-weight: 500;
-}
-
-.service img {
-    width: 54px;
-    height: 54px;
-    object-fit: contain;
-}
-
-.service-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 18px;
-}
-
-.service-card img {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 16px;
-}
-
-.service-card p {
-    margin-top: var(--space-2);
-    color: var(--muted);
-    font-size: var(--fs-sm);
-}
-
-.advantages {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.advantages li {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-}
-
-.advantages .ico {
-    margin-top: 2px;
-    color: var(--accent-2);
-}
-
-.advantages p {
-    margin-top: var(--space-2);
-    color: var(--muted);
-    font-size: var(--fs-sm);
-}
-
-.cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4) var(--space-6);
-    margin-top: var(--space-7);
-}
-
-/* ---------- Oferta (seção Consultoria na home) ---------- */
-
 .offer-intro {
     max-width: 760px;
 }
@@ -1740,12 +1542,6 @@ main {
     margin-top: 3px;
     color: var(--accent-2);
 }
-
-.pillars-more {
-    margin-top: var(--space-6);
-    font-size: var(--fs-sm);
-}
-
 /* Painel de pedido de diagnóstico */
 .quote {
     display: grid;
@@ -2035,15 +1831,6 @@ main {
         min-height: auto;
         padding-top: 32px;
     }
-
-    .service-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .advantages {
-        grid-template-columns: 1fr;
-    }
-
     .area-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2169,11 +1956,6 @@ main {
     .noc-status {
         display: none;
     }
-
-    .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .area-grid {
         grid-template-columns: 1fr;
     }
@@ -2204,13 +1986,6 @@ main {
         width: 44px;
         height: 44px;
     }
-
-    .btn-neon {
-        padding: 14px 20px;
-        font-size: var(--fs-sm);
-        letter-spacing: 1px;
-    }
-
     .social-links .btn {
         flex: 1 1 auto;
         justify-content: center;
