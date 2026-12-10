@@ -591,7 +591,7 @@ main {
     display: block;
     width: 100%;
     height: auto;
-    padding: 14px 14px 4px;
+    padding: 14px;
 }
 
 .topology .links path {
@@ -814,50 +814,6 @@ main {
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.3; }
 }
-
-.noc-status {
-    padding: 6px 18px 14px;
-}
-
-.noc-status li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 0;
-    font-size: var(--fs-sm);
-    color: #c4d5e8;
-    border-top: 1px solid rgba(148, 197, 255, 0.07);
-}
-
-.noc-status li:first-child {
-    border-top: none;
-}
-
-.noc-status .ico {
-    color: var(--muted);
-}
-
-.state {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.5px;
-}
-
-.state::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 8px currentColor;
-}
-
-.state.ok   { color: var(--accent-2); }
-.state.info { color: var(--accent); }
 
 /* =========================================================
    ÁREAS DE ATUAÇÃO
@@ -2227,14 +2183,8 @@ main {
         font-size: 13px;
     }
 
-    /* Painel do hero mais curto no celular: só a topologia.
-       A lista de status repete as Áreas de Atuação logo abaixo. */
     .topology {
         padding: var(--space-3) var(--space-1) var(--space-2);
-    }
-
-    .noc-status {
-        display: none;
     }
 
     /* Formação acadêmica: um abaixo do outro, em retângulos baixos.
