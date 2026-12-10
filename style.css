@@ -2132,13 +2132,18 @@ main {
         opacity: 0;
         pointer-events: none;
         transform: translateY(-8px);
-        transition: 0.25s ease;
+        /* fechado, o menu sai também da ordem do Tab e dos leitores de tela;
+           visibility só muda depois que o fade termina */
+        visibility: hidden;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
     }
 
     .nav-links.open {
         opacity: 1;
         pointer-events: auto;
         transform: none;
+        visibility: visible;
+        transition-delay: 0s;
     }
 
     /* barramento vertical no menu mobile */
