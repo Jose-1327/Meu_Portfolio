@@ -711,6 +711,12 @@ main {
     color: var(--accent);
     background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(0, 255, 204, 0.06));
     border: 1px solid var(--border-strong);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.area:hover .area-icon {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.3);
 }
 
 .area-icon .ico {
@@ -830,9 +836,8 @@ main {
     isolation: isolate;
 }
 
-/* Elevação e spotlight só em cards que levam a algum lugar (.card-link),
-   para não sugerir clique onde não há. */
-.card-link::before {
+/* Spotlight que segue o mouse + elevação ao passar o mouse em todos os cards */
+.card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -843,14 +848,14 @@ main {
     transition: opacity 0.3s ease;
 }
 
-.card-link:hover {
+.card:hover {
     transform: translateY(-4px);
     border-color: var(--border-strong);
     background: var(--surface-hover);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.card-link:hover::before {
+.card:hover::before {
     opacity: 1;
 }
 
@@ -964,7 +969,15 @@ main {
     color: #b9cde4;
     background: rgba(148, 197, 255, 0.06);
     border: 1px solid var(--border);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
+
+.tags li:hover {
+    color: var(--accent);
+    border-color: var(--border-strong);
+    background: rgba(34, 211, 238, 0.08);
+}
+
 /* =========================================================
    FORMAÇÃO / SKILLS
 ========================================================= */
@@ -998,12 +1011,24 @@ main {
     text-align: center;
     font-size: var(--fs-sm);
     color: #c4d5e8;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tool img {
     width: 40px;
     height: 40px;
     object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.tool:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+.tool:hover img {
+    transform: scale(1.12) rotate(-4deg);
 }
 
 /* =========================================================

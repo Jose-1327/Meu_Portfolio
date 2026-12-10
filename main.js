@@ -430,7 +430,7 @@
 
     function initSpotlight() {
         document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest?.('.card-link');
+            const card = e.target.closest?.('.card');
             if (!card) return;
             const r = card.getBoundingClientRect();
             card.style.setProperty('--mx', `${e.clientX - r.left}px`);
