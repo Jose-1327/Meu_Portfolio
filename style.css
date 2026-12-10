@@ -2052,36 +2052,34 @@ main {
         display: none;
     }
 
-    /* Formação acadêmica: dois cards lado a lado, compactos */
+    /* Formação acadêmica: um abaixo do outro, em retângulos baixos.
+       As tags ficam numa linha só, com rolagem lateral. */
     .edu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: var(--space-3);
     }
 
     .edu-card.card {
-        padding: var(--space-3);
+        min-width: 0; /* sem isso a linha de tags alarga o card além da tela */
+        padding: var(--space-3) var(--space-4);
         border-radius: 14px;
     }
 
     .edu-card .card-top {
-        flex-direction: column;
-        align-items: flex-start;
         gap: var(--space-2);
-        margin-bottom: var(--space-3);
+        margin-bottom: var(--space-2);
     }
 
     .edu-card .logo-chip {
-        width: 36px;
-        height: 36px;
-        padding: 4px;
+        width: 32px;
+        height: 32px;
+        padding: 3px;
         border-radius: 8px;
     }
 
     .edu-card .badge {
-        white-space: normal;
         padding: 3px 8px;
         font-size: 0.625rem; /* 10px */
-        line-height: 1.3;
     }
 
     .edu-card h3 {
@@ -2090,19 +2088,168 @@ main {
     }
 
     .edu-card .card-sub {
+        margin-top: 2px;
         font-size: var(--fs-xs);
     }
 
     .edu-card .tags {
+        flex-wrap: nowrap;
         gap: var(--space-1);
-        margin-top: var(--space-3);
+        margin: var(--space-3) calc(var(--space-4) * -1) 0;
+        padding: 0 var(--space-4) 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--space-4), #000 85%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 var(--space-4), #000 85%, transparent);
+    }
+
+    .edu-card .tags::-webkit-scrollbar {
+        display: none;
     }
 
     .edu-card .tags li {
-        padding: 3px 6px;
+        flex: none;
+        padding: 3px 8px;
         border-radius: 6px;
         font-size: 0.6875rem; /* 11px */
+        white-space: nowrap;
+    }
+
+    /* Publicações: card horizontal, foto pequena à esquerda */
+    .post {
+        flex-direction: row;
+    }
+
+    .post-media {
+        flex: none;
+        width: 104px;
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+    }
+
+    .post-body {
+        min-width: 0;
+        padding: var(--space-3);
+    }
+
+    .post-meta {
+        margin-bottom: var(--space-1);
+    }
+
+    .post h3 {
+        font-size: var(--fs-sm);
         line-height: 1.3;
+    }
+
+    .post-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        margin-top: var(--space-1);
+        font-size: var(--fs-xs);
+        line-height: 1.45;
+    }
+
+    .post-tags {
+        display: none;
+    }
+
+    .post .cert-link {
+        padding-top: var(--space-2);
+        font-size: var(--fs-xs);
+    }
+
+    .post-grid {
+        gap: var(--space-3);
+    }
+
+    .post-more {
+        margin-top: var(--space-5);
+    }
+
+    /* Consultoria compacta: pilares 1 e 2 lado a lado, 3 embaixo */
+    .offer-headline {
+        font-size: 1.375rem;
+    }
+
+    #consultoria .lead {
+        font-size: var(--fs-sm);
+    }
+
+    .pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-5) var(--space-4);
+        margin-top: var(--space-6);
+    }
+
+    .pillar:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .pillar {
+        padding-top: var(--space-4);
+    }
+
+    .pillar-num {
+        margin-bottom: var(--space-2);
+    }
+
+    .pillar h3 {
+        align-items: flex-start;
+        gap: 6px;
+        font-size: var(--fs-sm);
+        line-height: 1.3;
+    }
+
+    .pillar h3 .ico {
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+    }
+
+    .pillar-promise {
+        font-size: var(--fs-xs);
+    }
+
+    .checklist {
+        gap: 6px;
+        margin-top: var(--space-3);
+        font-size: var(--fs-xs);
+        line-height: 1.45;
+    }
+
+    .checklist .ico {
+        width: 13px;
+        height: 13px;
+        margin-top: 2px;
+    }
+
+    .quote-info h3 {
+        font-size: 1.5rem;
+    }
+
+    .quote-info > p {
+        font-size: var(--fs-sm);
+    }
+
+    .steps {
+        gap: var(--space-3);
+        margin: var(--space-5) 0 0;
+    }
+
+    .steps li {
+        font-size: var(--fs-xs);
+    }
+
+    .steps li > span {
+        width: 22px;
+        height: 22px;
+    }
+
+    .quote-form {
+        gap: var(--space-4);
     }
 
     /* Áreas de atuação compactas, duas por fileira */
