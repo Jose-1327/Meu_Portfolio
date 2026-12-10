@@ -64,6 +64,11 @@
     box-sizing: border-box;
 }
 
+/* Sprite de ícones SVG fora do fluxo (antes era style= no HTML; a CSP bloqueia) */
+.svg-sprite {
+    position: absolute;
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--nav-h) + 16px);
@@ -1377,6 +1382,15 @@ main {
     transition: transform 0.5s ease;
 }
 
+/* Enquadramento das fotos (classes em vez de style= por causa da CSP) */
+.post-media img.pos-60 {
+    object-position: center 60%;
+}
+
+.post-media img.pos-55 {
+    object-position: center 55%;
+}
+
 .post:hover .post-media img {
     transform: scale(1.05);
 }
@@ -2178,6 +2192,15 @@ main {
 }
 
 @media (max-width: 560px) {
+    /* Contadores: mais largura útil para o rótulo não quebrar em 4 linhas */
+    .stat {
+        padding: var(--space-4) var(--space-2);
+    }
+
+    .stat-label {
+        letter-spacing: 0.03em;
+    }
+
     :root {
         --section-y: var(--space-6);
     }
