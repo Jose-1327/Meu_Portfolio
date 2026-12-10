@@ -723,6 +723,20 @@ main {
     opacity: 0.4;
 }
 
+/* Rótulo pequeno sob cada equipamento; o contorno escuro esconde a linha do link */
+.topology .dev-label {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    fill: #9fb6d1;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #050d18;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
 /* Nuvem da Internet */
 .topology .cloud {
     fill: url(#g-cloud);
@@ -2177,6 +2191,12 @@ main {
 
     .card {
         padding: var(--space-4);
+    }
+
+    /* No celular o SVG encolhe: rótulos maiores para continuarem legíveis */
+    .topology .dev-label {
+        font-size: 13px;
+        stroke-width: 5px;
     }
 
     /* Painel do hero mais curto no celular: só a topologia.
