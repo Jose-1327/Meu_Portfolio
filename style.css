@@ -723,8 +723,7 @@ main {
     opacity: 0.4;
 }
 
-/* Rótulo pequeno de cada equipamento: embaixo na fileira de baixo e
-   ao lado nos da coluna central, para não ficar sobre a linha do link */
+/* Rótulo pequeno sob cada equipamento */
 .topology .dev-label {
     font-family: var(--font-body);
     font-size: 10.5px;
@@ -733,8 +732,10 @@ main {
     text-anchor: middle;
 }
 
-.topology .dev-label.side {
-    text-anchor: start;
+/* Recorte da cor do painel atrás dos rótulos da coluna central,
+   para a linha do link não passar por cima do texto */
+.topology .label-gap {
+    fill: #040b16;
 }
 
 /* Nuvem da Internet */
