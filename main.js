@@ -241,16 +241,16 @@
     }
 
     /* =====================================================
-       FILTROS DE CURSOS + "VER MAIS" (telas pequenas)
+       FILTROS DE CURSOS + "VER MAIS"
     ===================================================== */
     function initFilters() {
         const bar = $('.filters');
         const certs = $$('.cert');
         if (!bar || !certs.length) return;
 
-        // Em telas pequenas, mostra só os primeiros cursos; o CSS esconde os
+        // Mostra só os primeiros cursos; o CSS esconde os
         // marcados com .over enquanto a grade estiver .collapsed.
-        const LIMIT = 4;
+        const LIMIT = 6;
         const grid = $('#cert-grid');
         const more = $('.cert-more');
         const moreLabel = more && $('.cert-more-label', more);
