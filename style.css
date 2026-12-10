@@ -209,26 +209,25 @@ ul, ol {
     text-decoration: none;
 }
 
-/* Logo JM (icons/logo-jm.png): mantém o fundo claro original num quadrado
-   arredondado, porque o azul do desenho perde contraste direto no fundo escuro */
+/* Logo JM (icons/logo-jm.png, fundo transparente). O brilho ciano
+   dá leitura ao azul fino sobre o fundo escuro sem alterar as cores. */
 .logo-mark {
     display: block;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     flex: none;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(148, 197, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.35);
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .logo-mark img {
     width: 100%;
     height: 100%;
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.35));
+    transition: filter 0.3s ease, transform 0.3s ease;
 }
 
-.nav-logo:hover .logo-mark {
-    box-shadow: 0 0 0 1px var(--border-strong), 0 0 18px rgba(34, 211, 238, 0.35);
+.nav-logo:hover .logo-mark img {
+    filter: drop-shadow(0 0 9px rgba(34, 211, 238, 0.6));
+    transform: scale(1.05);
 }
 
 /* Menu como topologia em barramento: uma linha (bus) liga todos os itens,
@@ -1422,6 +1421,29 @@ main {
     font-size: var(--fs-xs);
     color: var(--dim);
     word-break: break-all;
+}
+
+/* Celular: habilidades compactas, quatro por fileira */
+@media (max-width: 640px) {
+    .tool-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+
+    .tool {
+        gap: 6px;
+        padding: var(--space-3) var(--space-1);
+        border-radius: 10px;
+        font-size: 0.6875rem; /* 11px */
+        line-height: 1.25;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+
+    .tool img {
+        width: 28px;
+        height: 28px;
+    }
 }
 
 /* Celular: cursos compactos, dois por fileira */
