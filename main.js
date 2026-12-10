@@ -248,9 +248,11 @@
         const certs = $$('.cert');
         if (!bar || !certs.length) return;
 
-        // Mostra só os primeiros cursos; o CSS esconde os
-        // marcados com .over enquanto a grade estiver .collapsed.
-        const LIMIT = 6;
+        // Mostra só os primeiros cursos (6 no desktop, 4 no celular); o CSS
+        // esconde os marcados com .over enquanto a grade estiver .collapsed.
+        // O breakpoint é o mesmo do layout de duas colunas no style.css.
+        const mobile = window.matchMedia('(max-width: 640px)');
+        const limit = () => (mobile.matches ? 4 : 6);
         const grid = $('#cert-grid');
         const more = $('.cert-more');
         const moreLabel = more && $('.cert-more-label', more);
@@ -258,15 +260,19 @@
 
         function updateMore() {
             if (!grid || !more) return;
+            const max = limit();
             const shown = certs.filter((c) => !c.classList.contains('hidden'));
             certs.forEach((c) => c.classList.remove('over'));
-            shown.forEach((c, i) => c.classList.toggle('over', i >= LIMIT));
-            const extra = shown.length - LIMIT;
+            shown.forEach((c, i) => c.classList.toggle('over', i >= max));
+            const extra = shown.length - max;
             grid.classList.toggle('collapsed', !expanded);
             more.hidden = extra <= 0;
             more.setAttribute('aria-expanded', String(expanded));
             moreLabel.textContent = expanded ? 'Ver menos' : `Ver mais (${extra})`;
         }
+
+        // Recalcula ao girar o celular ou redimensionar a janela
+        mobile.addEventListener('change', updateMore);
 
         if (more) {
             more.addEventListener('click', () => {
