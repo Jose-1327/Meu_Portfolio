@@ -432,6 +432,44 @@
         });
     }
 
+    /* =====================================================
+       PEDIDO DE DIAGNÓSTICO: monta a mensagem e abre o
+       WhatsApp ou o e-mail. Nada é enviado a servidor.
+    ===================================================== */
+    function initQuoteForm() {
+        const form = $('.quote-form');
+        if (!form) return;
+
+        const WHATSAPP = '5551985175505';
+        const EMAIL = 'joseasmorais13@gmail.com';
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // a validação nativa (required) já rodou
+            const data = new FormData(form);
+            const nome = data.get('nome').trim();
+            const perfil = data.get('perfil');
+            const servico = data.get('servico');
+            const mensagem = (data.get('mensagem') || '').trim();
+
+            const linhas = [
+                `Olá, José! Vim pelo seu portfólio e gostaria de um diagnóstico/orçamento.`,
+                ``,
+                `Nome: ${nome}`,
+                `Atendimento para: ${perfil}`,
+                `Preciso de: ${servico}`,
+            ];
+            if (mensagem) linhas.push(``, `Detalhes: ${mensagem}`);
+            const texto = linhas.join('\n');
+
+            if (e.submitter?.value === 'email') {
+                const assunto = `Pedido de diagnóstico: ${servico}`;
+                window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`;
+            } else {
+                window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+            }
+        });
+    }
+
     /* ---------- Inicialização ---------- */
     initReveal();
     initNav();
@@ -441,4 +479,5 @@
     initSpotlight();
     initTyped();
     initTopology();
+    initQuoteForm();
 })();

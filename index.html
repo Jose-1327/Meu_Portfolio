@@ -174,7 +174,7 @@
         <section class="stats reveal" aria-label="Números">
             <div class="stat">
                 <span class="stat-num" data-count="years" data-since="2024-10">0</span><span class="stat-suffix">+</span>
-                <span class="stat-label">anos em suporte de TI</span>
+                <span class="stat-label">anos na área de TI</span>
             </div>
             <div class="stat">
                 <span class="stat-num" data-count="jobs">0</span>
@@ -640,25 +640,104 @@
                 <h2>Consultoria &amp; Suporte em TI</h2>
             </div>
 
-            <p class="lead reveal">
-                Ofereço soluções completas e personalizadas em hardware, infraestrutura de redes e suporte técnico.
-                Atendo ambientes residenciais e pequenos negócios, com foco em performance e continuidade da sua conectividade.
-            </p>
-
-            <div class="service-grid">
-                <div class="service reveal"><img src="icons/consultoria/icons8-manutenção-94.png" alt=""><span>Montagem &amp; Upgrade</span></div>
-                <div class="service reveal"><img src="icons/consultoria/icons8-wi-fi-connected-94.png" alt=""><span>Redes Wi-Fi &amp; Cabeadas</span></div>
-                <div class="service reveal"><img src="icons/consultoria/icons8-serviços-94.png" alt=""><span>Formatação &amp; Softwares</span></div>
-                <div class="service reveal"><img src="icons/consultoria/icons8-hdd-94.png" alt=""><span>Recuperação de Dados</span></div>
-                <div class="service reveal"><img src="icons/consultoria/icons8-suporte-on-line-94.png" alt=""><span>Suporte Remoto</span></div>
+            <div class="offer-intro reveal">
+                <p class="eyebrow">Para pequenas empresas e profissionais autônomos</p>
+                <p class="offer-headline">TI estável e segura no seu negócio. E, quando algo falha, resolvido rápido.</p>
+                <p class="lead">
+                    Cuido da tecnologia para você focar no trabalho: computadores funcionando, rede confiável e dados protegidos.
+                    Atendimento remoto ou presencial em Porto Alegre, com a experiência de quem faz isso todo dia em ambiente corporativo.
+                </p>
             </div>
 
-            <div class="cta-row reveal">
-                <a href="https://wa.me/5551985175505?text=Olá!%20Acessei%20seu%20portfólio%20e%20gostaria%20de%20mais%20informações%20sobre%20seus%20serviços." target="_blank" rel="noopener" class="btn-neon">
-                    <span></span><span></span><span></span><span></span>
-                    Suporte Técnico Agora!
-                </a>
-                <a href="consultoria.html" class="link-arrow">Ver detalhes da consultoria <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <ol class="pillars">
+                <li class="pillar reveal">
+                    <span class="pillar-num">01</span>
+                    <h3><svg class="ico"><use href="#i-headset"/></svg>Suporte &amp; Manutenção</h3>
+                    <p class="pillar-promise">Quando algo para, eu coloco para funcionar de novo.</p>
+                    <ul class="checklist">
+                        <li><svg class="ico"><use href="#i-check"/></svg>Suporte remoto e presencial</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Formatação, instalação e configuração de softwares</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Montagem, upgrade e manutenção de computadores</li>
+                    </ul>
+                </li>
+                <li class="pillar reveal">
+                    <span class="pillar-num">02</span>
+                    <h3><svg class="ico"><use href="#i-wifi"/></svg>Redes &amp; Conectividade</h3>
+                    <p class="pillar-promise">Internet e Wi-Fi estáveis em todo o ambiente.</p>
+                    <ul class="checklist">
+                        <li><svg class="ico"><use href="#i-check"/></svg>Instalação e ajuste de redes Wi-Fi e cabeadas</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Diagnóstico de lentidão e quedas de conexão</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Melhoria de cobertura e estabilidade</li>
+                    </ul>
+                </li>
+                <li class="pillar reveal">
+                    <span class="pillar-num">03</span>
+                    <h3><svg class="ico"><use href="#i-shield"/></svg>Segurança &amp; Dados</h3>
+                    <p class="pillar-promise">Acessos sob controle e arquivos protegidos.</p>
+                    <ul class="checklist">
+                        <li><svg class="ico"><use href="#i-check"/></svg>Contas, licenças e permissões no Microsoft 365</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Recuperação de dados de discos e mídias</li>
+                        <li><svg class="ico"><use href="#i-check"/></svg>Antivírus e boas práticas de segurança</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <a href="consultoria.html" class="link-arrow pillars-more reveal">Ver página completa da consultoria <svg class="ico"><use href="#i-arrow"/></svg></a>
+
+            <!-- Pedido de diagnóstico: monta a mensagem e abre o WhatsApp (ou e-mail).
+                 Nada é enviado a servidor nem armazenado. -->
+            <div class="quote reveal" id="orcamento">
+                <div class="quote-info">
+                    <h3>Solicite um diagnóstico ou orçamento</h3>
+                    <p>Leva menos de um minuto. Você descreve o problema e recebe o retorno direto no WhatsApp.</p>
+                    <ol class="steps">
+                        <li><span>1</span><div><strong>Você descreve</strong> o que está acontecendo ou o que precisa.</div></li>
+                        <li><span>2</span><div><strong>Eu analiso</strong> e respondo com um diagnóstico inicial.</div></li>
+                        <li><span>3</span><div><strong>Orçamento detalhado</strong> antes de qualquer serviço, sem letras miúdas.</div></li>
+                    </ol>
+                </div>
+
+                <form class="quote-form">
+                    <div class="field">
+                        <label for="q-nome">Seu nome</label>
+                        <input id="q-nome" name="nome" type="text" autocomplete="name" required maxlength="80" placeholder="Como posso te chamar?">
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Atendimento para</legend>
+                        <div class="chips">
+                            <label class="chip"><input type="radio" name="perfil" value="Empresa" required><span>Empresa</span></label>
+                            <label class="chip"><input type="radio" name="perfil" value="Profissional autônomo"><span>Profissional autônomo</span></label>
+                            <label class="chip"><input type="radio" name="perfil" value="Residencial"><span>Residencial</span></label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="q-servico">O que você precisa?</label>
+                        <select id="q-servico" name="servico" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option>Suporte &amp; Manutenção</option>
+                            <option>Redes &amp; Conectividade</option>
+                            <option>Segurança &amp; Dados</option>
+                            <option>Não sei ao certo, quero um diagnóstico</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="q-msg">Descreva rapidamente <span class="optional">(opcional)</span></label>
+                        <textarea id="q-msg" name="mensagem" rows="3" maxlength="500" placeholder="Ex.: o Wi-Fi cai várias vezes por dia no escritório"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" value="whatsapp">
+                            <img src="icons/whatsapp.png" alt=""> Enviar pelo WhatsApp
+                        </button>
+                        <button type="submit" class="btn btn-ghost" value="email">
+                            <svg class="ico"><use href="#i-mail"/></svg> Prefiro e-mail
+                        </button>
+                    </div>
+                    <p class="form-note">Abre o app com a mensagem pronta para você revisar. Nenhum dado fica salvo neste site.</p>
+                </form>
             </div>
         </section>
 
