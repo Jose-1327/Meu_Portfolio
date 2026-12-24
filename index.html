@@ -26,9 +26,9 @@
              no backdrop ele não tem bordas. -->
         <filter id="lg-edge" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="2" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" result="dR"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="dG"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" result="dB"/>
             <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
             <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
             <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
@@ -36,9 +36,9 @@
             <feBlend in="rg" in2="b" mode="screen" result="warpedRaw"/>
             <!-- a borda concentra luz, como a lente de uma gota: fica mais clara -->
             <feComponentTransfer in="warpedRaw" result="warped">
-                <feFuncR type="linear" slope="1.7" intercept="0.05"/>
-                <feFuncG type="linear" slope="1.7" intercept="0.06"/>
-                <feFuncB type="linear" slope="1.7" intercept="0.08"/>
+                <feFuncR type="linear" slope="1.45" intercept="0.03"/>
+                <feFuncG type="linear" slope="1.45" intercept="0.04"/>
+                <feFuncB type="linear" slope="1.45" intercept="0.055"/>
             </feComponentTransfer>
             <feFlood flood-color="#000" flood-opacity="1" result="box"/>
             <feMorphology in="box" operator="erode" radius="16" result="inner"/>
