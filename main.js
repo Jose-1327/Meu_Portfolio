@@ -442,11 +442,10 @@
             document.documentElement.classList.add('lg-displace');
         }
 
-        const props = ['--mx', '--my', '--sx', '--sy', '--cx', '--cy'];
+        // Só atualiza as posições; o CSS anima a transição (@property) e, ao
+        // sair do card, a luz esmaece onde estava, sem voltar ao ponto inicial.
         let current = null;
         let pending = null;
-
-        const reset = (el) => props.forEach((p) => el.style.removeProperty(p));
 
         const paint = () => {
             const { el, x, y } = pending;
@@ -466,18 +465,10 @@
         document.addEventListener('pointermove', (e) => {
             if (e.pointerType !== 'mouse') return;
             const el = e.target.closest?.('.card, .noc');
-            if (el !== current) {
-                if (current) reset(current);
-                current = el;
-            }
+            current = el;
             if (!el) return;
             if (!pending) requestAnimationFrame(paint);
             pending = { el, x: e.clientX, y: e.clientY };
-        });
-
-        document.addEventListener('pointerleave', () => {
-            if (current) reset(current);
-            current = null;
         });
     }
 

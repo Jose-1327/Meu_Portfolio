@@ -19,16 +19,31 @@
     <!-- Ícones reutilizáveis -->
     <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
         <!-- Liquid Glass: refração do fundo só nas bordas (usado em backdrop-filter, Chromium).
-             O ruído desloca o fundo; um anel de ~12px junto à borda limita a distorção.
-             O anel vem de um feFlood (recortado na caixa do elemento) menos ele mesmo
-             erodido: SourceAlpha não serve aqui, porque no backdrop ele não tem bordas. -->
+             O ruído desloca o fundo com intensidade diferente em cada canal (R, G, B),
+             o que cria a leve aberração cromática das bordas de vidro. Um anel de ~16px
+             junto à borda limita a distorção; ele vem de um feFlood (recortado na caixa
+             do elemento) menos ele mesmo erodido: SourceAlpha não serve aqui, porque
+             no backdrop ele não tem bordas. -->
         <filter id="lg-edge" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+            <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+            <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+            <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+            <feBlend in="r" in2="g" mode="screen" result="rg"/>
+            <feBlend in="rg" in2="b" mode="screen" result="warpedRaw"/>
+            <!-- a borda concentra luz, como a lente de uma gota: fica mais clara -->
+            <feComponentTransfer in="warpedRaw" result="warped">
+                <feFuncR type="linear" slope="1.7" intercept="0.05"/>
+                <feFuncG type="linear" slope="1.7" intercept="0.06"/>
+                <feFuncB type="linear" slope="1.7" intercept="0.08"/>
+            </feComponentTransfer>
             <feFlood flood-color="#000" flood-opacity="1" result="box"/>
-            <feMorphology in="box" operator="erode" radius="12" result="inner"/>
+            <feMorphology in="box" operator="erode" radius="16" result="inner"/>
             <feComposite in="box" in2="inner" operator="out" result="ring"/>
-            <feGaussianBlur in="ring" stdDeviation="4" result="ringSoft"/>
+            <feGaussianBlur in="ring" stdDeviation="5" result="ringSoft"/>
             <feComposite in="warped" in2="ringSoft" operator="in" result="edge"/>
             <feComposite in="SourceGraphic" in2="ringSoft" operator="out" result="center"/>
             <feComposite in="center" in2="edge" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
