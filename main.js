@@ -428,13 +428,56 @@
         items.forEach((el) => io.observe(el));
     }
 
+    /* =====================================================
+       LIQUID GLASS: luz especular que segue o mouse.
+       O reflexo se comporta como numa gota curvada: anda só
+       60% do caminho até a borda e tem um brilho refratado
+       do lado oposto. A refração das bordas (filtro SVG em
+       backdrop-filter) só funciona no Chromium; nos outros
+       navegadores fica o vidro desfocado comum.
+    ===================================================== */
     function initSpotlight() {
+        const chromium = !!navigator.userAgentData?.brands?.some((b) => /Chromium/.test(b.brand));
+        if (chromium && CSS.supports('backdrop-filter', 'url(#lg-edge)')) {
+            document.documentElement.classList.add('lg-displace');
+        }
+
+        const props = ['--mx', '--my', '--sx', '--sy', '--cx', '--cy'];
+        let current = null;
+        let pending = null;
+
+        const reset = (el) => props.forEach((p) => el.style.removeProperty(p));
+
+        const paint = () => {
+            const { el, x, y } = pending;
+            pending = null;
+            if (el !== current) return; // o mouse já saiu deste elemento
+            const r = el.getBoundingClientRect();
+            const px = Math.min(Math.max((x - r.left) / r.width, 0), 1) - 0.5;
+            const py = Math.min(Math.max((y - r.top) / r.height, 0), 1) - 0.5;
+            el.style.setProperty('--mx', `${x - r.left}px`);
+            el.style.setProperty('--my', `${y - r.top}px`);
+            el.style.setProperty('--sx', `${50 + px * 60}%`);
+            el.style.setProperty('--sy', `${50 + py * 60}%`);
+            el.style.setProperty('--cx', `${50 - px * 50}%`);
+            el.style.setProperty('--cy', `${50 - py * 50}%`);
+        };
+
         document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest?.('.card');
-            if (!card) return;
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            if (e.pointerType !== 'mouse') return;
+            const el = e.target.closest?.('.card, .noc');
+            if (el !== current) {
+                if (current) reset(current);
+                current = el;
+            }
+            if (!el) return;
+            if (!pending) requestAnimationFrame(paint);
+            pending = { el, x: e.clientX, y: e.clientY };
+        });
+
+        document.addEventListener('pointerleave', () => {
+            if (current) reset(current);
+            current = null;
         });
     }
 

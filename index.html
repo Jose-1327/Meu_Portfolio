@@ -18,6 +18,21 @@
 
     <!-- Ícones reutilizáveis -->
     <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
+        <!-- Liquid Glass: refração do fundo só nas bordas (usado em backdrop-filter, Chromium).
+             O ruído desloca o fundo; um anel de ~12px junto à borda limita a distorção.
+             O anel vem de um feFlood (recortado na caixa do elemento) menos ele mesmo
+             erodido: SourceAlpha não serve aqui, porque no backdrop ele não tem bordas. -->
+        <filter id="lg-edge" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+            <feFlood flood-color="#000" flood-opacity="1" result="box"/>
+            <feMorphology in="box" operator="erode" radius="12" result="inner"/>
+            <feComposite in="box" in2="inner" operator="out" result="ring"/>
+            <feGaussianBlur in="ring" stdDeviation="4" result="ringSoft"/>
+            <feComposite in="warped" in2="ringSoft" operator="in" result="edge"/>
+            <feComposite in="SourceGraphic" in2="ringSoft" operator="out" result="center"/>
+            <feComposite in="center" in2="edge" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+        </filter>
         <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
